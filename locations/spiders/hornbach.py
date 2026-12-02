@@ -30,7 +30,6 @@ class HornbachSpider(Spider):
         ("https://www.hornbach.sk", "sk_SK", "1123"),
     ]
     custom_settings = {"USER_AGENT": BROWSER_DEFAULT}
-    requires_proxy = True  # Helps to skip anti bot protection
 
     async def start(self) -> AsyncIterator[Request]:
         for url, locale, company_code in self.COUNTRY_MAP:
