@@ -17,7 +17,6 @@ class LouisVuittonSpider(SitemapSpider, StructuredDataSpider):
     sitemap_rules = [(r"/point-of-sale/", "parse_sd")]
     custom_settings = {"ROBOTSTXT_OBEY": False, "USER_AGENT": BROWSER_DEFAULT}
     # Akamai blocks requests from data centre IPs with a 403 "Access Denied"; route through Zyte proxy.
-    requires_proxy = True
 
     def post_process_item(self, item: Feature, response: Response, ld_data: dict, **kwargs):
         item["branch"] = re.sub(r"^Louis Vuitton\s*", "", item.pop("name"), flags=re.IGNORECASE).strip()
