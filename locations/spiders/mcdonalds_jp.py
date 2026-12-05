@@ -24,6 +24,7 @@ class McdonaldsJPSpider(scrapy.Spider):
                 "branch": data["name"].removesuffix("店"),
                 "lat": data["latitude"],
                 "lon": data["longitude"],
+                "website": f"https://map.mcdonalds.co.jp/map/{data['key']}"
             }
 
             item = Feature(**properties)
